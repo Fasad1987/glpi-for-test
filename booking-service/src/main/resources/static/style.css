@@ -1,0 +1,10 @@
+body { font: 1rem/1.5 system-ui, sans-serif; color: #172f42; background: #f6f8fa; }
+main { max-width: 62rem; margin: 2rem auto; padding: 1rem; }
+form { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; }
+label { display: grid; }
+input, select, button { font: inherit; padding: .4rem; }
+button { cursor: pointer; }
+li { margin: .4rem 0; }
+li button { margin-left: .6rem; }
+table { border-collapse: collapse; }
+td, th { border: 1px solid #bdc9d2; padding: .5rem; }

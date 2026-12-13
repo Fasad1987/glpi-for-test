@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Бронирование стендов</title><link rel="stylesheet" href="style.css">
+<main><h1>Бронирование стендов</h1>
+<p role="status" id="message"></p>
+<form id="booking"><label>Стенд <select id="stand" required></select></label>
+<label>Имя <input id="engineer" required></label>
+<label>Начало <input type="datetime-local" id="start" required></label>
+<label>Конец <input type="datetime-local" id="end" required></label>
+<button>Забронировать</button></form>
+<h2>Очередь ожидания</h2><form id="waiting"><label>Длительность, мин <input id="minutes" type="number" min="1" max="10080" value="60" required></label>
+<button>Встать в очередь</button></form><ol id="queue"></ol>
+<h2>История бронирований</h2><ul id="history"></ul>
+<h2>Загрузка стендов</h2><button id="stats">Рассчитать за выбранный период</button><ol id="ranking"></ol>
+</main><script type="module" src="booking.js"></script></html>
