@@ -1,0 +1,24 @@
+name: glpi
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: glpi
+      POSTGRES_USER: glpi
+      POSTGRES_PASSWORD: glpi
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # Начиная с postgres:18 в образе используется PGDATA=/var/lib/postgresql/18/docker,
+      # поэтому том монтируется в каталог /var/lib/postgresql.
+      - pgdata:/var/lib/postgresql
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U glpi -d glpi"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
