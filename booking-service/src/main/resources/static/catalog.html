@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Каталог стендов</title><link rel="stylesheet" href="style.css">
+<main><h1>Каталог стендов</h1>
+<p role="status" id="message"></p>
+<form id="filters" class="filters">
+<label>Поиск <input id="q" type="search" placeholder="Имя, модель, инв. номер"></label>
+<label>Тип <select id="type"><option value="">Все</option></select></label>
+<label>Корпус <select id="building"><option value="">Все</option></select></label>
+<label>Кабинет <select id="room"><option value="">Все</option></select></label>
+<label>CPU <input id="cpu" type="search" placeholder="например, i5"></label>
+<label>RAM <input id="ram" type="search" placeholder="например, 16 GB"></label>
+<label>ОС <input id="os" type="search" placeholder="например, Ubuntu"></label>
+<button type="button" id="reset">Сбросить</button>
+</form>
+<p id="count"></p>
+<table id="stands">
+<thead><tr><th>Имя</th><th>Модель</th><th>Инв. номер</th><th>Тип</th><th>CPU</th><th>RAM</th><th>ОС</th><th>Корпус</th><th>Кабинет</th><th>Статус</th></tr></thead>
+<tbody></tbody>
+</table>
+</main><script type="module" src="catalog.js"></script></html>
