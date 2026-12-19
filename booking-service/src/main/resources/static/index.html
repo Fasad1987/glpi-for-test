@@ -1,15 +1,107 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Бронирование стендов</title><link rel="stylesheet" href="style.css">
-<main><h1>Бронирование стендов</h1>
-<nav><a href="progress.html">Прогресс проверок</a></nav><p role="status" id="message"></p>
-<form id="booking"><label>Стенд <select id="stand" required></select></label>
-<label>Имя <input id="engineer" required></label>
-<label>Начало <input type="datetime-local" id="start" required></label>
-<label>Конец <input type="datetime-local" id="end" required></label>
-<button>Забронировать</button></form>
-<h2>Очередь ожидания</h2><form id="waiting"><label>Длительность, мин <input id="minutes" type="number" min="1" max="10080" value="60" required></label>
-<button>Встать в очередь</button></form><ol id="queue"></ol>
-<h2>История бронирований</h2><ul id="history"></ul>
-<h2>Загрузка стендов</h2><button id="stats">Рассчитать за выбранный период</button><ol id="ranking"></ol>
-</main><script type="module" src="booking.js"></script></html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QA Стенды — главная</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="/">QA Стенды</a>
+        <nav class="main-nav" aria-label="Основная навигация">
+            <a href="/" aria-current="page">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="booking.html">Бронирование</a>
+            <a href="progress.html">Проверки</a>
+        </nav>
+    </div>
+</header>
+<main>
+    <section class="hero">
+        <div>
+            <p class="eyebrow">Рабочее место QA-инженера</p>
+            <h1>Всё для работы со стендами</h1>
+            <p class="lead">Найдите подходящее оборудование, займите его на нужное время и отметьте выполненные проверки.</p>
+            <div class="hero-actions">
+                <a class="button primary" href="catalog.html">Найти стенд</a>
+                <a class="button secondary" href="booking.html">Забронировать время</a>
+            </div>
+        </div>
+        <aside class="hero-note" aria-label="Порядок работы">
+            <strong>Один стенд — понятный процесс</strong>
+            <span>Каталог → бронь → проверки</span>
+        </aside>
+    </section>
+
+    <section class="section" aria-labelledby="overview-title">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Сейчас в системе</p>
+                <h2 id="overview-title">Обзор</h2>
+            </div>
+            <p id="message" class="status-message" role="status"></p>
+        </div>
+        <div class="stats-grid">
+            <article class="stat-card">
+                <span class="stat-label">Стендов в каталоге</span>
+                <strong class="stat-value" id="total-stands">—</strong>
+                <span class="stat-hint">Ноутбуки и рабочие станции</span>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Стендов в работе</span>
+                <strong class="stat-value" id="active-stands">—</strong>
+                <span class="stat-hint">Доступны для бронирования</span>
+            </article>
+            <article class="stat-card">
+                <span class="stat-label">Типов проверок</span>
+                <strong class="stat-value" id="check-types">—</strong>
+                <span class="stat-hint">Для каждой задачи</span>
+            </article>
+        </div>
+    </section>
+
+    <section class="section" aria-labelledby="sections-title">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Разделы</p>
+                <h2 id="sections-title">Что нужно сделать?</h2>
+            </div>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <span class="feature-number">01</span>
+                <h3>Подобрать оборудование</h3>
+                <p>Поиск по имени, модели или инвентарному номеру. Фильтры по характеристикам и расположению.</p>
+                <a class="card-link" href="catalog.html">Открыть каталог →</a>
+            </article>
+            <article class="feature-card">
+                <span class="feature-number">02</span>
+                <h3>Занять стенд</h3>
+                <p>Выберите стенд и период работы. Здесь же видны история, очередь ожидания и загрузка.</p>
+                <a class="card-link" href="booking.html">Перейти к бронированию →</a>
+            </article>
+            <article class="feature-card">
+                <span class="feature-number">03</span>
+                <h3>Отметить проверки</h3>
+                <p>Укажите задачу и отмечайте выполненные проверки по каждому стенду.</p>
+                <a class="card-link" href="progress.html">Открыть проверки →</a>
+            </article>
+        </div>
+    </section>
+
+    <section class="section workflow" aria-labelledby="workflow-title">
+        <p class="eyebrow">Коротко</p>
+        <h2 id="workflow-title">Как работать</h2>
+        <ol class="steps">
+            <li><strong>Найдите</strong> подходящий стенд в каталоге.</li>
+            <li><strong>Забронируйте</strong> время или встаньте в очередь.</li>
+            <li><strong>Отметьте</strong> проверки после выполнения задачи.</li>
+        </ol>
+    </section>
+</main>
+<footer class="site-footer">Учёт оборудования QA-отдела</footer>
+<script type="module" src="home.js"></script>
+</body>
+</html>

@@ -4,8 +4,8 @@ const stand = field('stand');
 const base = () => '/api/stands/' + stand.value;
 const date = id => new Date(field(id).value).toISOString();
 const local = timestamp => new Date(timestamp).toLocaleString('ru-RU');
-const engineer = () => {
-    const name = field('engineer').value.trim();
+const engineer = id => {
+    const name = field(id).value.trim();
     if (!name) throw Error('Введите имя инженера');
     return name;
 };
@@ -45,8 +45,8 @@ function submit(form, endpoint, data) {
     };
 }
 
-submit('booking', '/bookings', () => ({engineer: engineer(), start: date('start'), end: date('end')}));
-submit('waiting', '/queue', () => ({engineer: engineer(), minutes: Number(field('minutes').value)}));
+submit('booking', '/bookings', () => ({engineer: engineer('engineer'), start: date('start'), end: date('end')}));
+submit('waiting', '/queue', () => ({engineer: engineer('queue-engineer'), minutes: Number(field('minutes').value)}));
 stand.onchange = () => run(refresh);
 field('stats').onclick = () => run(async () => {
     if (!field('start').value || !field('end').value) throw Error('Выберите период');

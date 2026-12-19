@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Бронирование — QA Стенды</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="/">QA Стенды</a>
+        <nav class="main-nav" aria-label="Основная навигация">
+            <a href="/">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="booking.html" aria-current="page">Бронирование</a>
+            <a href="progress.html">Проверки</a>
+        </nav>
+    </div>
+</header>
+<main>
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Планирование работы</p>
+            <h1>Бронирование стендов</h1>
+            <p>Выберите стенд, укажите исполнителя и период работы.</p>
+        </div>
+        <a class="button secondary" href="catalog.html">Сначала выбрать в каталоге</a>
+    </div>
+    <p id="message" class="status-message" role="status"></p>
+
+    <section class="panel">
+        <h2>Новая бронь</h2>
+        <form id="booking" class="form-grid">
+            <label>Стенд
+                <select id="stand" required></select>
+            </label>
+            <label>Имя инженера
+                <input id="engineer" placeholder="Например, Иван" required>
+            </label>
+            <label>Начало
+                <input type="datetime-local" id="start" required>
+            </label>
+            <label>Окончание
+                <input type="datetime-local" id="end" required>
+            </label>
+            <button class="primary" type="submit">Забронировать</button>
+        </form>
+    </section>
+
+    <div class="content-grid">
+        <section class="panel">
+            <h2>Очередь ожидания</h2>
+            <p class="muted">Если стенд занят, оставьте заявку на следующее окно.</p>
+            <form id="waiting" class="form-grid compact">
+                <label>Имя инженера
+                    <input id="queue-engineer" placeholder="Имя" required>
+                </label>
+                <label>Нужно времени, минут
+                    <input id="minutes" type="number" min="1" max="10080" value="60" required>
+                </label>
+                <button class="secondary" type="submit">Встать в очередь</button>
+            </form>
+            <ol id="queue" class="record-list"></ol>
+        </section>
+
+        <section class="panel">
+            <h2>История выбранного стенда</h2>
+            <p class="muted">Активную бронь можно завершить раньше, будущую — отменить.</p>
+            <ul id="history" class="record-list"></ul>
+        </section>
+    </div>
+
+    <section class="panel">
+        <h2>Загрузка стендов</h2>
+        <p class="muted">Покажет занятость за период, указанный в форме новой брони.</p>
+        <button id="stats" class="secondary" type="button">Рассчитать загрузку</button>
+        <ol id="ranking" class="record-list"></ol>
+    </section>
+</main>
+<script type="module" src="booking.js"></script>
+</body>
+</html>

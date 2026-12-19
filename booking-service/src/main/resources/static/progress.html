@@ -1,7 +1,51 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>Прогресс проверок</title><link rel="stylesheet" href="style.css">
-<main><h1>Прогресс проверок</h1><a href="/">Бронирование</a>
-<form id="filter"><label>Задача <input id="task" required></label><button>Открыть</button></form>
-<label>Имя QA-инженера <input id="engineer"></label><p role="status" id="message"></p>
-<table id="matrix"></table></main><script type="module" src="progress.js"></script></html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Проверки — QA Стенды</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="/">QA Стенды</a>
+        <nav class="main-nav" aria-label="Основная навигация">
+            <a href="/">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="booking.html">Бронирование</a>
+            <a href="progress.html" aria-current="page">Проверки</a>
+        </nav>
+    </div>
+</header>
+<main>
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">Контроль качества</p>
+            <h1>Проверки по задаче</h1>
+            <p>Откройте задачу и отмечайте выполненные проверки на каждом стенде.</p>
+        </div>
+    </div>
+
+    <section class="panel">
+        <form id="filter" class="form-grid compact">
+            <label>Название или номер задачи
+                <input id="task" placeholder="Например, GLPI-101" required>
+            </label>
+            <button class="primary" type="submit">Открыть таблицу</button>
+        </form>
+        <label class="engineer-field">Имя QA-инженера
+            <input id="engineer" placeholder="Кто выполняет проверки">
+        </label>
+        <p id="message" class="status-message" role="status"></p>
+    </section>
+
+    <section class="panel">
+        <div class="table-wrap">
+            <table id="matrix"></table>
+        </div>
+    </section>
+</main>
+<script type="module" src="progress.js"></script>
+</body>
+</html>
